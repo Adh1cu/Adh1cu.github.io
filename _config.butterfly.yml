@@ -23,6 +23,7 @@ index_top_img_height: 500px
 # --------------------------------------
 menu:
   首页: / || fas fa-home
+  书架: /books/ || fas fa-book-open
   归档: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
   分类 || fas fa-folder-open:
