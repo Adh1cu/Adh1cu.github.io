@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "liangjian",
+    "title": "亮剑",
+    "author": "都梁",
+    "file": "liangjian.epub",
+    "format": "epub",
+    "cover": "liangjian-cover.jpg"
+  }
+]
