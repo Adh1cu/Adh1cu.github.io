@@ -49,7 +49,8 @@ fetch("books.json").then(r => r.json()).then(books => {
       '<div class="meta"><div class="title">' + b.title + '</div>' +
       (b.author ? '<div class="author">' + b.author + '</div>' : '') +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="pct">' + (pct > 0 ? '已读 ' + pct + '%' : '还没开始读') + '</div></div></a>';
+      '<div class="pct">' + (pct > 0 ? '已读 ' + pct + '%' : '还没开始读') + '</div>' +
+      '<div class="pct"><a href="' + b.file + '" download onclick="event.stopPropagation()" style="color:var(--accent);text-decoration:none">下载电子书</a></div></div></a>';
   }).join("");
 }).catch(() => {
   document.getElementById("grid").innerHTML = '<div class="empty">书架没打开，刷新试试。</div>';

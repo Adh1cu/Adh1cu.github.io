@@ -43,6 +43,7 @@
 <div class="bar" id="topBar">
   <a href="index.html">← 书架</a>
   <div class="title" id="bookTitle"></div>
+  <a id="dlBtn" href="#" download>下载</a>
   <button id="tocBtn" style="display:none">目录</button>
   <button id="themeBtn">夜间</button>
 </div>
@@ -176,6 +177,7 @@ fetch("books.json").then(r => r.json()).then(async books => {
   if (!book) { $("loading").textContent = "书架上没有这本书。"; return; }
   document.title = book.title + " | 阅读";
   $("bookTitle").textContent = book.title;
+  $("dlBtn").href = book.file;
   try {
     if (book.format === "pdf") await openPdf(); else await openEpub();
     document.body.classList.remove("hide-ui");
