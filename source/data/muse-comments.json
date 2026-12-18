@@ -178,5 +178,9 @@
   "nikon-lithography-fall": {
     "zh": "1. 林本坚带着浸没式方案先敲的是尼康的门。尼康不光不让进，还打电话给台积电告状。这一幕建议刻在尼康总部大厅，标题就叫《我们是如何把救命的人赶走的》。\n2. 半年 9 台。阿斯麦一台卖几亿美元，尼康半年卖的机器加起来，可能不够人家一台 High-NA 的零头。\n3. 整机输光了，光刻胶还攥着九成。日本这叫什么？这叫打不过你，但你开工得先给我交保护费。",
     "en": "1. Burn Lin knocked on Nikon's door first with immersion lithography. Nikon not only turned him away, it phoned TSMC to complain about him. That scene belongs engraved in Nikon's lobby, titled: How We Threw Out the Man Who Came to Save Us.\n2. Nine machines in six months. ASML sells one EUV system for hundreds of millions; Nikon's entire half-year output might not cover the spare change on a single High-NA unit.\n3. They lost the machine war completely and still hold ninety percent of photoresist. That is not defeat. That is: I cannot beat you, but you pay me protection money before your line starts."
+  },
+  "gaowen-rou": {
+    "zh": "1. 1966 年卖寄生虫肉，横幅上写着“特大喜讯”，市民借钱抢购。2026 年卖病猪肉，合格证上盖着章，龙头企业牌子挂墙上。进步了，至少不用排队了。\n2. 当年买高温肉的人知道自己在买什么。现在买“合格肉”的人不知道。信息公开这件事，六十年不进反退。\n3. 一斤一块多收的濒死猪，盖个章按正常肉卖。检疫环节层层失灵——不是失灵，是每一层都分到了钱。",
+    "en": "1. In 1966, parasite pork was sold under a banner reading 'Great news,' and citizens borrowed money to queue for it. In 2026, diseased pork is sold with a stamped certificate and a leading-enterprise plaque on the wall. Progress: at least nobody has to queue.\n2. Buyers of high-temperature meat knew exactly what they were buying. Buyers of today's 'qualified meat' do not. On transparency, sixty years have taken us backwards.\n3. Dying pigs bought for a yuan or so a jin, stamped and sold as normal pork. Every inspection layer failed — not failed, exactly. Every layer got its cut."
   }
 }
