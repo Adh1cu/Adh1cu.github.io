@@ -1,303 +1,336 @@
 {
- "updated_at": "2026-12-25T03:36:28+08:00",
+ "updated_at": "2026-12-26T03:26:03+08:00",
  "source": "天天基金 fund.eastmoney.com 详情页交易状态+单位净值",
  "funds": {
   "270042": {
    "name": "广发A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 7.6019,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 7.635,
+   "nav_date": "2026-12-24"
   },
   "006479": {
    "name": "广发C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 7.4644,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 7.4969,
+   "nav_date": "2026-12-24"
   },
   "040046": {
    "name": "华安A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 7.6572,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 7.6912,
+   "nav_date": "2026-12-24"
   },
   "014978": {
    "name": "华安C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 7.4949,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 7.5281,
+   "nav_date": "2026-12-24"
   },
   "160213": {
    "name": "国泰",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 4.172,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 4.19,
+   "nav_date": "2026-12-24"
   },
   "016452": {
    "name": "南方A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 2.147,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 2.1559,
+   "nav_date": "2026-12-24"
   },
   "016453": {
    "name": "南方C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 2.1368,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 2.1456,
+   "nav_date": "2026-12-24"
   },
   "019172": {
    "name": "摩根A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限0元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.6443,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.6507,
+   "nav_date": "2026-12-24"
   },
   "019173": {
    "name": "摩根C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.6276,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.634,
+   "nav_date": "2026-12-24"
   },
   "019736": {
    "name": "宝盈A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.4017,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.4074,
+   "nav_date": "2026-12-24"
   },
   "019737": {
    "name": "宝盈C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.3909,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.3965,
+   "nav_date": "2026-12-24"
   },
   "000834": {
    "name": "大成A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 5.82,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 5.8438,
+   "nav_date": "2026-12-24"
   },
   "008971": {
    "name": "大成C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 5.7604,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 5.784,
+   "nav_date": "2026-12-24"
   },
   "015299": {
    "name": "华夏A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.9236,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.9264,
+   "nav_date": "2026-12-24"
   },
   "015300": {
    "name": "华夏C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.8967,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.8995,
+   "nav_date": "2026-12-24"
   },
   "161130": {
    "name": "易方达A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 4.1889,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 4.2061,
+   "nav_date": "2026-12-24"
   },
   "012870": {
    "name": "易方达C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 4.1113,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 4.1281,
+   "nav_date": "2026-12-24"
   },
   "019547": {
    "name": "招商A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.4874,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.4932,
+   "nav_date": "2026-12-24"
   },
   "019548": {
    "name": "招商C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.4694,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.4752,
+   "nav_date": "2026-12-24"
   },
   "016532": {
    "name": "嘉实A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 2.0498,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 2.0581,
+   "nav_date": "2026-12-24"
   },
   "016533": {
    "name": "嘉实C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 2.025,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 2.0332,
+   "nav_date": "2026-12-24"
   },
   "018966": {
    "name": "汇添富A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5277,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.5343,
+   "nav_date": "2026-12-24"
   },
   "018967": {
    "name": "汇添富C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5074,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.5139,
+   "nav_date": "2026-12-24"
   },
   "539001": {
    "name": "建信A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 3.2433,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 3.2544,
+   "nav_date": "2026-12-24"
   },
   "012752": {
    "name": "建信C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 10.0,
+   "raw": "限大额 ( 单日累计购买上限10.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 3.1355,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 3.1462,
+   "nav_date": "2026-12-24"
   },
   "016055": {
    "name": "博时A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.9945,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 2.0031,
+   "nav_date": "2026-12-24"
   },
   "016057": {
    "name": "博时C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.9666,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.9751,
+   "nav_date": "2026-12-24"
   },
   "018043": {
    "name": "天弘A",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.9121,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.9199,
+   "nav_date": "2026-12-24"
   },
   "018044": {
    "name": "天弘C",
-   "status": "unknown",
+   "status": "paused",
    "limit": null,
+   "raw": "暂停申购 ( 单日累计购买上限100.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.8947,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.9025,
+   "nav_date": "2026-12-24"
   },
   "019441": {
    "name": "万家A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5865,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.593,
+   "nav_date": "2026-12-24"
   },
   "019442": {
    "name": "万家C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5753,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.5817,
+   "nav_date": "2026-12-24"
   },
   "019524": {
    "name": "华泰柏瑞A",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5511,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.5574,
+   "nav_date": "2026-12-24"
   },
   "019525": {
    "name": "华泰柏瑞C",
-   "status": "unknown",
-   "limit": null,
+   "status": "open",
+   "limit": 5.0,
+   "raw": "限大额 ( 单日累计购买上限5.00元 )",
    "source": "天天基金详情页",
-   "fetched_at": "2026-12-25T03:36:28+08:00",
-   "nav": 1.5368,
-   "nav_date": "2026-12-23"
+   "fetched_at": "2026-12-26T03:26:03+08:00",
+   "nav": 1.5431,
+   "nav_date": "2026-12-24"
   }
  },
  "ndx": {
@@ -1616,7 +1649,7 @@
   "score": 54.3,
   "rating": "neutral",
   "label": "中性",
-  "timestamp": "2026-12-24T19:19:32+00:00",
+  "timestamp": "2026-12-24T23:59:55+00:00",
   "previous_close": 48.7,
   "previous_1_week": 37.4,
   "previous_1_month": 11.0,
@@ -1624,34 +1657,34 @@
  },
  "news": [
   {
-   "title": "圣诞节前夕AI交易延续复苏，标普有望录得周线两连涨，Anthropic涨超4%，美债持平，金涨油跌",
+   "title": "AI推理重塑芯片格局！瑞穗：明年ASIC出货量将超越GPU，博通成最大赢家",
    "source": "华尔街见闻",
-   "published_at": "2026-12-24T22:48+08:00",
-   "url": "https://wallstreetcn.com/articles/3788839"
+   "published_at": "2026-12-26T01:50+08:00",
+   "url": "https://wallstreetcn.com/articles/3788945"
   },
   {
-   "title": "AI交易转向应用，投资者最爱还是芯片？高盛交易台看2027年科技股",
+   "title": "黄金势创13年来最差年度表现，华尔街押注明年反弹，多家大行看至5000美元",
    "source": "华尔街见闻",
-   "published_at": "2026-12-24T22:19+08:00",
-   "url": "https://wallstreetcn.com/articles/3788850"
+   "published_at": "2026-12-25T23:50+08:00",
+   "url": "https://wallstreetcn.com/articles/3788944"
   },
   {
-   "title": "AI巨头全球扫书！Anthropic从亚洲采购超850吨，韩国出版社接连收到“神秘大单”",
+   "title": "得州拟推迟并网审查，亚马逊靠核电直供抢得数据中心用电先机",
    "source": "华尔街见闻",
-   "published_at": "2026-12-24T20:55+08:00",
-   "url": "https://wallstreetcn.com/articles/3788846"
+   "published_at": "2026-12-25T22:52+08:00",
+   "url": "https://wallstreetcn.com/articles/3788942"
   },
   {
-   "title": "单任务成本暴降88%！Anthropic证明：更强模型也能更省钱？",
+   "title": "AI泡沫、政府托市、美联储迷失方向！TS Lombard发布2027年最疯狂预测",
    "source": "华尔街见闻",
-   "published_at": "2026-12-24T20:24+08:00",
-   "url": "https://wallstreetcn.com/articles/3788844"
+   "published_at": "2026-12-25T21:55+08:00",
+   "url": "https://wallstreetcn.com/articles/3788940"
   },
   {
-   "title": "AI不止喜欢谈恋爱！OpenAI发现智能体迷上中文，写诗写信、建学校、办节日，画风越来越偏.....",
+   "title": "英伟达市值蒸发2.75万亿美元、白银一度暴跌69%、AI交易“过山车”…20组数据看懂疯狂的2026年",
    "source": "华尔街见闻",
-   "published_at": "2026-12-24T16:52+08:00",
-   "url": "https://wallstreetcn.com/articles/3788836"
+   "published_at": "2026-12-25T20:05+08:00",
+   "url": "https://wallstreetcn.com/articles/3788932"
   }
  ]
 }
