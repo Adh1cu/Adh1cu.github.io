@@ -1,0 +1,13 @@
+#!name=节点测速日志
+#!desc=每 30 分钟测一次节点延迟，记到脚本日志。groups 留空测每个策略组当前选中的节点；填组名（逗号分隔）测组内全部节点。看结果：Loon → 日志，搜「测速」。
+#!author=Adh1cu
+
+[Argument]
+groups = input,"",tag=测哪些组,desc=留空=每个策略组当前选中节点；填组名逗号分隔=测组内全部节点
+maxNodes = input,40,type=number,tag=最多测几个,desc=防节点太多耗电
+notifyFail = switch,false,tag=不通时通知,desc=默认关，只记日志不打扰
+testUrl = input,"https://www.gstatic.com/generate_204",tag=测速地址
+
+[Script]
+cron "*/30 * * * *" script-path=https://raw.githubusercontent.com/Adh1cu/Adh1cu.github.io/main/source/loon-node-speed.js,tag=节点测速,timeout=120,argument=[{groups},{maxNodes},{notifyFail},{testUrl}],enable=true
+generic script-path=https://raw.githubusercontent.com/Adh1cu/Adh1cu.github.io/main/source/loon-node-speed.js,tag=手动测速,timeout=120,argument=[{groups},{maxNodes},{notifyFail},{testUrl}],enable=true
