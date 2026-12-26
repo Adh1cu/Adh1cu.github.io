@@ -1,0 +1,396 @@
+/* Homepage v7 (2026-12-22) — isolated experiment.
+   Everything is scoped under body.home-v7, which home-v7.js adds only
+   on the homepage. Rollback: remove the two inject lines for
+   home-v7.css / home-v7.js in _config.butterfly.yml; these files can
+   stay, they do nothing without the inject. */
+
+body.home-v7 {
+  --v7-bg: #f4f6f7;
+  --v7-ink: #16191d;
+  --v7-muted: #7a828a;
+  --v7-faint: #9aa2a9;
+  --v7-accent: #356e7a;
+  --v7-line: rgba(22, 25, 29, 0.08);
+  --v7-glass: rgba(255, 255, 255, 0.72);
+  --v7-glass-border: rgba(22, 25, 29, 0.08);
+  background: var(--v7-bg);
+  color: var(--v7-ink);
+}
+body.home-v7 #body-wrap { background: transparent; }
+body.home-v7 ::selection { background: var(--v7-accent); color: #fff; }
+body.home-v7 a:focus-visible,
+body.home-v7 button:focus-visible {
+  outline: 2px solid var(--v7-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Music bar -> floating glass capsule (homepage only) ---------- */
+/* Original bar owns a 52px strip (body padding-top in custom.css);
+   the capsule floats inside that strip with a small overlap the hero
+   padding absorbs. All player behaviour is untouched. */
+body.home-v7 #music-topbar {
+  top: 8px;
+  left: 16px;
+  right: 16px;
+  height: 50px;
+  border-radius: 999px;
+  background: var(--v7-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--v7-glass-border);
+  box-shadow: 0 6px 24px rgba(22, 25, 29, 0.06);
+}
+body.home-v7 #music-player-wrap,
+body.home-v7 #music-topbar .aplayer,
+body.home-v7 #music-topbar .aplayer-body { height: 50px; }
+body.home-v7 #music-topbar .aplayer-pic {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 7px 0 7px 8px;
+  border-radius: 50%;
+}
+body.home-v7 #music-topbar .aplayer-info {
+  margin-left: 50px;
+  height: 50px;
+  padding-top: 5px;
+}
+body.home-v7 #music-topbar .aplayer-title { color: var(--v7-ink); font-weight: 600; }
+body.home-v7 #music-topbar .aplayer-author { color: var(--v7-muted); }
+body.home-v7 #music-topbar .aplayer-list {
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--v7-glass-border);
+  box-shadow: 0 12px 32px rgba(22, 25, 29, 0.12);
+  overflow: hidden;
+}
+body.home-v7 #music-topbar.closed {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.home-v7 #music-show { margin-right: 0; }
+
+/* ---------- Original banner header: dissolved ---------- */
+body.home-v7 #page-header {
+  height: auto !important;
+  background: none !important;
+}
+body.home-v7 #page-header #site-info,
+body.home-v7 #page-header #scroll-down { display: none; }
+/* Theme paints a dark scrim via ::before over the banner image; with
+   the header dissolved it would stretch over the whole page. */
+body.home-v7 #page-header::before,
+body.home-v7 #page-header::after { display: none; }
+
+/* Desktop nav: glass-style capsule, sticky under the music capsule.
+   No backdrop-filter here (blur budget: music capsule + tab bar). */
+@media screen and (min-width: 769px) {
+  body.home-v7 #page-header { display: contents; }
+  body.home-v7 #page-header #nav {
+    position: sticky !important;
+    top: 66px;
+    transform: none !important;
+    max-width: 800px;
+    margin: 14px auto 0;
+    padding: 4px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--v7-glass-border);
+    box-shadow: 0 6px 24px rgba(22, 25, 29, 0.05);
+    z-index: 999;
+  }
+  /* Stronger selectors: custom.css paints a dark scrim + white links
+     over banner images; the v7 hero has no banner behind the nav. */
+  body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav,
+  body.home-v7 #page-header.nav-fixed #nav {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav a,
+  body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav span.site-page,
+  body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav #blog-info,
+  body.home-v7 #page-header #nav a,
+  body.home-v7 #page-header #nav span.site-page,
+  body.home-v7 #page-header #nav #blog-info {
+    color: var(--v7-ink);
+    text-shadow: none;
+  }
+  body.home-v7 #page-header #nav a:hover,
+  body.home-v7 #page-header #nav span.site-page:hover { color: var(--v7-accent); }
+}
+
+/* Mobile: original top nav gone (bottom tab bar takes over). */
+@media screen and (max-width: 768px) {
+  body.home-v7 #page-header { display: none; }
+}
+
+/* ---------- Hero (injected by home-v7.js) ---------- */
+body.home-v7 .v7-hero {
+  background-image:
+    linear-gradient(180deg, rgba(244, 246, 247, 0.24), rgba(244, 246, 247, 0.5) 42%, rgba(244, 246, 247, 0.83) 78%, #f4f6f7),
+    url('/img/sea-bg-small.jpg');
+  background-size: cover;
+  background-position: center;
+}
+body.home-v7 .v7-hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 44px 20px 8px;
+}
+body.home-v7 .v7-hero-site {
+  font-size: 13px;
+  color: #5b656e;
+  margin: 0 0 12px;
+}
+body.home-v7 .v7-hero h1 {
+  font-size: 38px;
+  line-height: 1.18;
+  font-weight: 800;
+  margin: 0;
+  color: var(--v7-ink);
+}
+body.home-v7 .v7-hero-bio {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4c545c;
+}
+@media screen and (max-width: 768px) {
+  body.home-v7 .v7-hero-inner { padding-top: 34px; }
+  body.home-v7 .v7-hero h1 { font-size: 34px; }
+}
+
+/* ---------- Article list: rows, not cards ---------- */
+body.home-v7 #content-inner {
+  display: block;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+body.home-v7 #recent-posts { width: 100%; }
+body.home-v7 #aside-content,
+body.home-v7 #home-sections { display: none !important; }
+
+body.home-v7 .v7-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 28px 0 4px;
+}
+body.home-v7 .v7-list-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--v7-ink);
+}
+body.home-v7 .v7-list-head a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v7-accent);
+}
+
+body.home-v7 #recent-posts .recent-post-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  height: auto;
+  min-height: 60px;
+  margin: 0;
+  padding: 16px 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--v7-line);
+  overflow: visible;
+  transition: none;
+}
+body.home-v7 #recent-posts .recent-post-item:hover {
+  transform: none;
+  box-shadow: none;
+}
+body.home-v7 #recent-posts .recent-post-item:last-child { border-bottom: none; }
+
+body.home-v7 #recent-posts .recent-post-item .recent-post-info {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+body.home-v7 #recent-posts .article-title {
+  order: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--v7-ink);
+  -webkit-line-clamp: 2;
+}
+body.home-v7 #recent-posts .article-title:hover { color: var(--v7-accent); }
+body.home-v7 #recent-posts .recent-post-info .content {
+  order: 2;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--v7-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.home-v7 #recent-posts .article-meta-wrap {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: var(--v7-faint);
+}
+/* Meta order: category · date · tags (DOM is date | category | tags) */
+body.home-v7 #recent-posts .article-meta-wrap > span:has(.article-meta__categories) { order: 1; }
+body.home-v7 #recent-posts .article-meta-wrap > .post-meta-date { order: 2; }
+body.home-v7 #recent-posts .article-meta-wrap > .article-meta.tags { order: 3; }
+body.home-v7 #recent-posts .article-meta-wrap i,
+body.home-v7 #recent-posts .article-meta-separator,
+body.home-v7 #recent-posts .article-meta-label { display: none; }
+body.home-v7 #recent-posts .post-meta-date::before,
+body.home-v7 #recent-posts .article-meta.tags::before {
+  content: '·';
+  margin: 0 6px;
+}
+body.home-v7 #recent-posts .article-meta__categories {
+  color: var(--v7-accent);
+  font-weight: 600;
+}
+body.home-v7 #recent-posts .article-meta__tags { color: var(--v7-faint); }
+body.home-v7 #recent-posts .article-meta__tags:hover,
+body.home-v7 #recent-posts .article-meta__categories:hover { color: var(--v7-accent); }
+body.home-v7 #recent-posts .article-meta-link { margin: 0 4px; color: var(--v7-faint); }
+
+/* index_layout 3 alternates cover left/right via .left/.right order;
+   v7 always puts the cover on the right. */
+body.home-v7 #recent-posts .recent-post-item .post_cover,
+body.home-v7 #recent-posts .recent-post-item .post_cover.left,
+body.home-v7 #recent-posts .recent-post-item .post_cover.right {
+  order: 2;
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #dde3e6;
+}
+body.home-v7 #recent-posts .post_cover a { display: block; width: 100%; height: 100%; }
+body.home-v7 #recent-posts .post_cover .post-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: none;
+}
+body.home-v7 #recent-posts .recent-post-item:hover .post-bg { transform: none; }
+@media screen and (min-width: 769px) {
+  body.home-v7 #recent-posts .post_cover { width: 88px; height: 88px; }
+}
+
+/* Pagination + footer: quiet */
+body.home-v7 #pagination { margin: 26px 0 8px; }
+body.home-v7 #pagination .page-number.current { background: var(--v7-accent); }
+body.home-v7 #footer {
+  background: transparent;
+  color: var(--v7-faint);
+}
+body.home-v7 #footer a { color: var(--v7-muted); }
+
+/* ---------- Mobile bottom tab bar (injected by home-v7.js) ---------- */
+body.home-v7 .v7-tabbar { display: none; }
+@media screen and (max-width: 768px) {
+  body.home-v7 { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body.home-v7 .v7-tabbar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: flex;
+    padding: 10px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--v7-glass-border);
+    box-shadow: 0 10px 32px rgba(22, 25, 29, 0.1);
+  }
+  body.home-v7 .v7-tab {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--v7-muted);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  body.home-v7 .v7-tab svg {
+    display: block;
+    margin: 0 auto 3px;
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  body.home-v7 .v7-tab.on { color: var(--v7-ink); font-weight: 700; }
+  /* Settings cluster must not sit under the tab bar */
+  body.home-v7 #rightside { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] body.home-v7 {
+  --v7-bg: #14171a;
+  --v7-ink: #e8eaec;
+  --v7-muted: #9aa2a9;
+  --v7-faint: #6e767e;
+  --v7-accent: #7fb3bd;
+  --v7-line: rgba(255, 255, 255, 0.09);
+  --v7-glass: rgba(30, 34, 38, 0.72);
+  --v7-glass-border: rgba(255, 255, 255, 0.1);
+}
+[data-theme='dark'] body.home-v7 .v7-hero {
+  background-image:
+    linear-gradient(180deg, rgba(20, 23, 26, 0.3), rgba(20, 23, 26, 0.58) 42%, rgba(20, 23, 26, 0.86) 78%, #14171a),
+    url('/img/sea-bg-small.jpg');
+}
+[data-theme='dark'] body.home-v7 .v7-hero-site { color: #9aa2a9; }
+[data-theme='dark'] body.home-v7 .v7-hero-bio { color: #b6bcc2; }
+[data-theme='dark'] body.home-v7 #page-header #nav,
+[data-theme='dark'] body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav,
+[data-theme='dark'] body.home-v7 #page-header.nav-fixed #nav {
+  background: rgba(30, 34, 38, 0.88);
+}
+[data-theme='dark'] body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav a,
+[data-theme='dark'] body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav span.site-page,
+[data-theme='dark'] body.home-v7 #page-header:not(.nav-fixed):not(.not-top-img) #nav #blog-info {
+  color: var(--v7-ink);
+  text-shadow: none;
+}
+[data-theme='dark'] body.home-v7 .v7-tabbar {
+  background: rgba(30, 34, 38, 0.82);
+}
+[data-theme='dark'] body.home-v7 #recent-posts .post_cover { background: #23282d; }
+[data-theme='dark'] body.home-v7 #music-topbar .aplayer-list {
+  background: rgba(24, 27, 30, 0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-v7 *, body.home-v7 *::before, body.home-v7 *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
