@@ -36,7 +36,7 @@
     if (!recent || recent.querySelector('.v7-list-head')) return
     var head = document.createElement('div')
     head.className = 'v7-list-head'
-    head.innerHTML = '<h2>最新文章</h2><a href="/archives/">全部 59 篇</a>'
+    head.innerHTML = '<h2>最新文章</h2><a href="/archives/">全部 60 篇</a>'
     recent.insertBefore(head, recent.firstChild)
   }
 
