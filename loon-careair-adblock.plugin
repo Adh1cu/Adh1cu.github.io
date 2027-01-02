@@ -1,0 +1,20 @@
+#!name=在意空气去广告（个人自用）
+#!desc=网络层屏蔽在意空气（Air Matters 6.15.0）的 Google AdMob 横幅广告：直接拒绝 AdMob 的广告请求域名，广告加载失败即不显示。只砍广告，不动应用内购与空气质量数据接口。无需 MITM，规则层直拒即可。
+#!author=Adh1cu
+#!loon_version=3.5.1
+#!date=2026-12-06
+#!tag=去广告, 在意空气
+
+[Rule]
+# 在意空气：AdMob 广告域名直拒
+# 依据：Air Matters 6.15.0 主二进制分析，广告 SDK 只有 Google AdMob
+# 应用 ID ca-app-pub-9218085338216729~8461424437，横幅单元 ca-app-pub-9218085338216729/5111484167
+# 注意：只封广告域名，不封 googleapis.com / accounts.google.com（应用登录与数据接口可能用到）
+DOMAIN-SUFFIX, googleads.g.doubleclick.net, REJECT
+DOMAIN-SUFFIX, pagead2.googlesyndication.com, REJECT
+DOMAIN-SUFFIX, googleadservices.com, REJECT
+DOMAIN-SUFFIX, adservice.google.com, REJECT
+DOMAIN-SUFFIX, doubleclick.net, REJECT
+DOMAIN-SUFFIX, googlesyndication.com, REJECT
+DOMAIN-SUFFIX, imasdk.googleapis.com, REJECT
+DOMAIN, badad.googleplex.com, REJECT

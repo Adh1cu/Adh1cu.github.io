@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>阅读 | Adh1cu 的博客</title>
+<style>
+  :root { --bg:#f7f2e7; --text:#2b2620; --muted:#8a7f6d; --bar:rgba(247,242,231,.94); --border:#e0d5bd; }
+  body.night { --bg:#141210; --text:#cfc4ae; --muted:#7d7260; --bar:rgba(20,18,16,.94); --border:#332d25; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; overflow:hidden; }
+  #viewer { position:absolute; inset:0; }
+  #pdfWrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  #pdfCanvas { max-width:100%; max-height:100%; box-shadow:0 2px 18px rgba(0,0,0,.18); background:#fff; }
+  .zone { position:absolute; top:0; bottom:0; width:28%; z-index:5; }
+  #zonePrev { left:0; } #zoneNext { right:0; }
+  .bar { position:absolute; left:0; right:0; z-index:10; background:var(--bar); backdrop-filter:blur(8px); display:flex; align-items:center; gap:6px; padding:10px 14px; transition:transform .25s ease, opacity .25s ease; }
+  #topBar { top:0; border-bottom:1px solid var(--border); }
+  #bottomBar { bottom:0; border-top:1px solid var(--border); justify-content:space-between; }
+  body.hide-ui #topBar { transform:translateY(-110%); opacity:0; pointer-events:none; }
+  body.hide-ui #bottomBar { transform:translateY(110%); opacity:0; pointer-events:none; }
+  .bar .title { font-size:14px; font-weight:600; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar button, .bar a { background:none; border:none; color:var(--text); font-size:14px; padding:8px 10px; cursor:pointer; text-decoration:none; border-radius:8px; }
+  .bar button:active, .bar a:active { background:var(--border); }
+  #progressText { font-size:12px; color:var(--muted); min-width:86px; text-align:center; }
+  #toc { position:absolute; top:0; bottom:0; left:0; width:min(320px,84vw); background:var(--bar); backdrop-filter:blur(10px); z-index:20; transform:translateX(-105%); transition:transform .25s ease; overflow-y:auto; padding:18px 0 30px; border-right:1px solid var(--border); }
+  #toc.open { transform:none; }
+  #toc h3 { font-size:15px; padding:0 20px 12px; }
+  #toc a { display:block; padding:11px 20px; color:var(--text); text-decoration:none; font-size:14px; line-height:1.45; }
+  #toc a:active { background:var(--border); }
+  #toc a.lv2 { padding-left:38px; font-size:13px; color:var(--muted); }
+  #loading { position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; color:var(--muted); font-size:14px; z-index:3; padding:0 30px; text-align:center; line-height:1.7; }
+</style>
+</head>
+<body class="hide-ui">
+<div id="loading">正在打开这本书…</div>
+<div id="viewer"></div>
+<div id="pdfWrap" style="display:none"><canvas id="pdfCanvas"></canvas></div>
+<div class="zone" id="zonePrev"></div>
+<div class="zone" id="zoneNext"></div>
+
+<div class="bar" id="topBar">
+  <a href="index.html">← 书架</a>
+  <div class="title" id="bookTitle"></div>
+  <a id="dlBtn" href="#" download>下载</a>
+  <button id="tocBtn" style="display:none">目录</button>
+  <button id="themeBtn">夜间</button>
+</div>
+<div class="bar" id="bottomBar">
+  <button id="prevBtn">上一页</button>
+  <span id="fontCtl"><button id="fontMinus">A−</button><button id="fontPlus">A+</button></span>
+  <span id="progressText"></span>
+  <button id="nextBtn">下一页</button>
+</div>
+<nav id="toc"><h3>目录</h3><div id="tocList"></div></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const bookId = params.get("book");
+let book = null, rendition = null, pdfDoc = null, pdfPage = 1, fontSize = 105;
+
+if (localStorage.getItem("reader-night") === "1") document.body.classList.add("night");
+$("themeBtn").textContent = document.body.classList.contains("night") ? "日间" : "夜间";
+$("themeBtn").onclick = () => {
+  document.body.classList.toggle("night");
+  const night = document.body.classList.contains("night");
+  localStorage.setItem("reader-night", night ? "1" : "0");
+  $("themeBtn").textContent = night ? "日间" : "夜间";
+  applyEpubTheme();
+};
+
+document.addEventListener("click", e => {
+  if (e.target.closest(".bar") || e.target.closest("#toc")) return;
+  const x = e.clientX / innerWidth;
+  if (x < 0.28) prev();
+  else if (x > 0.72) next();
+  else { document.body.classList.toggle("hide-ui"); $("toc").classList.remove("open"); }
+});
+let touchX = null;
+document.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener("touchend", e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); }
+  touchX = null;
+}, { passive: true });
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " ") next();
+  if (e.key === "ArrowLeft") prev();
+});
+$("prevBtn").onclick = prev;
+$("nextBtn").onclick = next;
+$("tocBtn").onclick = () => $("toc").classList.toggle("open");
+
+function prev() { if (rendition) rendition.prev(); else if (pdfDoc && pdfPage > 1) { pdfPage--; renderPdf(); } }
+function next() { if (rendition) rendition.next(); else if (pdfDoc && pdfPage < pdfDoc.numPages) { pdfPage++; renderPdf(); } }
+
+function applyEpubTheme() {
+  if (!rendition) return;
+  const night = document.body.classList.contains("night");
+  rendition.themes.override("color", night ? "#cfc4ae" : "#2b2620");
+  rendition.themes.override("background", night ? "#141210" : "#f7f2e7");
+  rendition.themes.fontSize(fontSize + "%");
+}
+$("fontPlus").onclick = () => { fontSize = Math.min(170, fontSize + 10); applyEpubTheme(); };
+$("fontMinus").onclick = () => { fontSize = Math.max(70, fontSize - 10); applyEpubTheme(); };
+
+function saveProgress(frac) {
+  localStorage.setItem("book-progress-" + bookId, String(frac));
+  $("progressText").textContent = Math.round(frac * 100) + "%";
+}
+
+async function openEpub() {
+  const epub = ePub(book.file);
+  rendition = epub.renderTo("viewer", { width: "100%", height: "100%", flow: "paginated", spread: "none" });
+  const saved = localStorage.getItem("book-loc-" + bookId);
+  await rendition.display(saved || undefined);
+  applyEpubTheme();
+  $("loading").style.display = "none";
+  epub.loaded.navigation.then(nav => {
+    const list = $("tocList");
+    const walk = (items, lv) => items.forEach(it => {
+      const a = document.createElement("a");
+      a.textContent = it.label.trim();
+      a.className = lv > 0 ? "lv2" : "";
+      a.onclick = () => { rendition.display(it.href); $("toc").classList.remove("open"); };
+      list.appendChild(a);
+      if (it.subitems) walk(it.subitems, lv + 1);
+    });
+    walk(nav.toc, 0);
+    if (nav.toc.length) $("tocBtn").style.display = "";
+  });
+  epub.ready.then(() => epub.locations.generate(1200)).then(() => {
+    rendition.on("relocated", loc => {
+      localStorage.setItem("book-loc-" + bookId, loc.start.cfi);
+      saveProgress(epub.locations.percentageFromCfi(loc.start.cfi));
+    });
+    const cur = rendition.currentLocation();
+    if (cur && cur.start) saveProgress(epub.locations.percentageFromCfi(cur.start.cfi));
+  });
+}
+
+async function renderPdf() {
+  const page = await pdfDoc.getPage(pdfPage);
+  const wrap = $("pdfWrap"), canvas = $("pdfCanvas"), ctx = canvas.getContext("2d");
+  const base = page.getViewport({ scale: 1 });
+  const scale = Math.min(wrap.clientWidth / base.width, wrap.clientHeight / base.height) * (window.devicePixelRatio || 1);
+  const vp = page.getViewport({ scale });
+  canvas.width = vp.width; canvas.height = vp.height;
+  canvas.style.width = (vp.width / (window.devicePixelRatio || 1)) + "px";
+  canvas.style.height = (vp.height / (window.devicePixelRatio || 1)) + "px";
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  localStorage.setItem("book-loc-" + bookId, String(pdfPage));
+  saveProgress(pdfPage / pdfDoc.numPages);
+  $("progressText").textContent = pdfPage + " / " + pdfDoc.numPages + " 页";
+}
+
+async function openPdf() {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  pdfDoc = await pdfjsLib.getDocument(book.file).promise;
+  $("viewer").style.display = "none";
+  $("pdfWrap").style.display = "flex";
+  $("fontCtl").style.display = "none";
+  pdfPage = Math.min(pdfDoc.numPages, Math.max(1, parseInt(localStorage.getItem("book-loc-" + bookId) || "1")));
+  await renderPdf();
+  $("loading").style.display = "none";
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderPdf, 250); });
+}
+
+fetch("books.json").then(r => r.json()).then(async books => {
+  book = books.find(b => b.id === bookId);
+  if (!book) { $("loading").textContent = "书架上没有这本书。"; return; }
+  document.title = book.title + " | 阅读";
+  $("bookTitle").textContent = book.title;
+  $("dlBtn").href = book.file;
+  try {
+    if (book.format === "pdf") await openPdf(); else await openEpub();
+    document.body.classList.remove("hide-ui");
+    setTimeout(() => document.body.classList.add("hide-ui"), 2600);
+  } catch (err) {
+    $("loading").style.display = "flex";
+    $("loading").textContent = "这本书没打开成功，可能是文件损坏或格式不对。刷新再试一次。";
+  }
+});
+</script>
+</body>
+</html>
