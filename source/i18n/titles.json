@@ -1,4 +1,6 @@
 {
+ 
+ 
  "why-the-abandoned-never-rebel": {
   "excerpt_en": "In The Wandering Earth, the underground cities can hold only half of humanity, and the film settles it by lottery. In China, would it be a lottery? Promise everyone a place, let the deserving in first, blame the delays on enemies, and keep a trickle of hope alive for those left outside — done right, the abandoned half will not even want to rebel.",
   "title_en": "Screening People into the Underground City in The Wandering Earth: A Chinese Operating Guide"
@@ -235,4 +237,9 @@
     "excerpt_en": "Why does English proficiency in China track economic development so closely? It comes down to what language really is—and what schools can and cannot give you.",
     "title_en": "Why English Proficiency and Economic Prosperity Move Together"
   }
+,
+ "where-did-the-steelworkers-go": {
+  "excerpt_en": "The article accounts for where that steel ended up in great detail, but never tells us where the people who made it went. The successful part is credited to economic development; the failed part is left for individuals to reflect on.",
+  "title_en": "Where Did the Steelworkers Go?"
+ }
 }
